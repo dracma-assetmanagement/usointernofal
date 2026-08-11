@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero FAL · Uso interno · Dracma Asset Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    --navy:#0D1B2A; --navy-mid:#132438; --navy-light:#1B2D45; --blue:#1E3A5F;
+    --cyan:#00B4D8; --cyan-soft:#48CAE4; --white:#FFF;
+    --text:#C8D6E5; --text-muted:#7B8FA3; --gold:#F0C040; --amber:#E8A33D;
+  }
+  body{
+    font-family:'Montserrat',sans-serif;background:var(--navy);color:var(--text);
+    min-height:100vh;overflow-x:hidden;padding:40px 26px 40px;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;
+    background:linear-gradient(rgba(0,180,216,.03) 1px,transparent 1px),
+               linear-gradient(90deg,rgba(0,180,216,.03) 1px,transparent 1px);
+    background-size:60px 60px;pointer-events:none;z-index:0;
+  }
+  body::after{
+    content:'';position:fixed;top:-25%;right:-8%;width:700px;height:700px;
+    background:radial-gradient(circle,rgba(0,180,216,.07) 0%,transparent 70%);
+    pointer-events:none;z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;}
+
+  /* HEADER */
+  .head{margin-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+  .badge{
+    display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    color:var(--amber);background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.28);
+    padding:5px 13px;border-radius:4px;margin-bottom:13px;
+  }
+  .head__title{font-size:34px;font-weight:900;color:var(--white);line-height:1.06;}
+  .head__title em{font-style:italic;font-weight:300;color:var(--cyan-soft);}
+  .head__sub{font-size:13px;color:var(--text-muted);margin-top:8px;max-width:600px;line-height:1.6;}
+  .head__brand{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);text-align:right;}
+
+  /* PANEL */
+  .panel{
+    background:linear-gradient(160deg,var(--navy-mid),var(--navy-light));
+    border:1px solid rgba(0,180,216,.12);border-radius:16px;padding:26px;
+    position:relative;overflow:hidden;margin-bottom:22px;
+  }
+  .panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--cyan),var(--cyan-soft),transparent);}
+  .label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;}
+  .label span{color:var(--text-muted);letter-spacing:.4px;font-weight:600;text-transform:none;font-size:11px;margin-left:10px;}
+
+  /* TABS */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;}
+  .tab{
+    font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:700;color:var(--text-muted);
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;
+    padding:11px 20px;cursor:pointer;transition:all .2s ease;text-align:center;
+  }
+  .tab:hover{color:var(--text);border-color:rgba(0,180,216,.3);}
+  .tab.is-on{background:linear-gradient(135deg,var(--cyan),var(--cyan-soft));color:var(--navy);
+    border-color:transparent;box-shadow:0 4px 16px rgba(0,180,216,.26);}
+  .tab small{display:block;font-size:9.5px;font-weight:600;opacity:.75;margin-top:2px;}
+  .tab--sm{padding:8px 15px;font-size:11px;}
+
+  /* CONFIG GRID */
+  .cfg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px;align-items:start;}
+  .fld__lab{font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px;display:block;}
+  .fld__box{display:flex;align-items:center;gap:7px;background:rgba(13,27,42,.55);
+    border:1px solid rgba(0,180,216,.2);border-radius:9px;padding:0 13px;transition:border-color .2s;}
+  .fld__box:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,180,216,.1);}
+  .fld__box span{font-size:13px;font-weight:800;color:var(--cyan);}
+  .fld__box input{flex:1;min-width:0;font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;
+    color:var(--white);background:transparent;border:none;outline:none;padding:12px 0;text-align:right;
+    font-variant-numeric:tabular-nums;}
+  .fld__hint{font-size:10px;color:var(--text-muted);margin-top:6px;line-height:1.45;}
+
+  /* APORTE STRIP */
+  .strip{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);
+    display:flex;gap:36px;flex-wrap:wrap;}
+  .strip__i{display:flex;flex-direction:column;gap:5px;}
+  .strip__k{font-size:9.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--text-muted);}
+  .strip__v{font-size:21px;font-weight:900;color:var(--cyan-soft);font-variant-numeric:tabular-nums;line-height:1;}
+  .strip__v small{font-size:11px;font-weight:600;color:var(--text-muted);}
+  .strip__i--hl .strip__v{color:var(--gold);}
+
+  /* CHIPS TRAMOS */
+  .chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+  .chip{
+    font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:var(--text-muted);
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:999px;
+    padding:7px 15px;cursor:pointer;transition:all .18s;
+  }
+  .chip:hover{color:var(--text);}
+  .chip.is-on{background:rgba(0,180,216,.14);border-color:rgba(0,180,216,.45);color:var(--cyan-soft);}
+  .chip-inp{
+    font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:var(--gold);
+    background:rgba(13,27,42,.6);border:1px solid rgba(240,192,64,.3);border-radius:999px;
+    padding:7px 12px;width:112px;outline:none;text-align:center;font-variant-numeric:tabular-nums;
+  }
+
+  /* MATRIZ */
+  .bar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+  .tblwrap{overflow-x:auto;padding-bottom:6px;}
+  table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;min-width:100%;}
+  th,td{white-space:nowrap;}
+  thead th{
+    font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);
+    padding:8px 10px;text-align:center;border-bottom:1px solid rgba(0,180,216,.2);
+  }
+  thead th.emp{
+    color:var(--white);font-size:12px;letter-spacing:.5px;padding-bottom:6px;
+    border-left:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  thead th.yr{font-size:9px;color:var(--cyan);padding:6px 10px 10px;}
+  thead th.yr.b{border-left:1px solid rgba(255,255,255,.07);}
+  .stick{
+    position:sticky;left:0;z-index:3;background:var(--navy-mid);
+    text-align:left !important;min-width:168px;
+    box-shadow:8px 0 14px -8px rgba(0,0,0,.6);
+  }
+  tbody td{
+    font-size:12.5px;font-weight:700;color:var(--text);text-align:right;padding:12px 10px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tbody td.b{border-left:1px solid rgba(255,255,255,.07);}
+  tbody th.stick{
+    font-size:11px;font-weight:700;color:var(--text);padding:12px 10px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tbody th.stick b{color:var(--white);font-weight:800;}
+  tbody th.stick small{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:2px;}
+  tr.row-aum td{color:var(--cyan-soft);font-weight:900;font-size:13.5px;background:rgba(0,180,216,.05);}
+  tr.row-aum th.stick{background:linear-gradient(90deg,var(--navy-mid),rgba(0,180,216,.06));}
+  tr.fee td{cursor:pointer;transition:background .15s;}
+  tr.fee td:hover{background:rgba(0,180,216,.12);color:var(--white);}
+  tr.fee.hl td{background:rgba(240,192,64,.06);color:var(--gold);}
+  tr.fee.hl td:hover{background:rgba(240,192,64,.16);}
+  tr.fee.hl th.stick{background:linear-gradient(90deg,var(--navy-mid),rgba(240,192,64,.07));}
+  tr.fee.hl th.stick b{color:var(--gold);}
+
+  /* COMPARADOR */
+  .cmp{width:100%;border-collapse:collapse;}
+  .cmp thead th{text-align:right;border-bottom:1px solid rgba(0,180,216,.2);padding:0 10px 10px;}
+  .cmp thead th:first-child{text-align:left;}
+  .cmp tbody td{font-size:12.5px;font-weight:700;text-align:right;padding:12px 10px;
+    border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);}
+  .cmp tbody td:first-child{text-align:left;color:var(--white);font-weight:800;}
+  .cmp .fee-c{color:var(--gold);font-weight:900;}
+  .del{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px;font-family:inherit;padding:0 4px;}
+  .del:hover{color:var(--amber);}
+  .empty{font-size:12.5px;color:var(--text-muted);line-height:1.6;}
+  .acts{display:flex;gap:9px;}
+  .btn{
+    font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;
+    color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+    border-radius:7px;padding:9px 16px;cursor:pointer;transition:all .2s;
+  }
+  .btn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* FOOT */
+  .foot{margin-top:24px;font-size:11px;color:var(--text-muted);line-height:1.75;}
+  .foot b{color:var(--text);font-weight:700;}
+  .foot__d{margin-top:13px;font-size:10px;color:rgba(255,255,255,.25);line-height:1.7;}
+
+  @media (max-width:1000px){
+    body{padding:28px 12px;}
+    .cfg{grid-template-columns:1fr 1fr;}
+    .head__title{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <div class="badge">Uso interno · no distribuir</div>
+      <h1 class="head__title">Tablero FAL — <em>capital objetivo e ingresos</em></h1>
+      <p class="head__sub">Elegí el segmento de empresa, la nómina captada y el plazo. La matriz devuelve el AUM del fondo y los ingresos por arancel para armar el caso ante la SG.</p>
+    </div>
+    <div class="head__brand">Dracma<br>Asset Management</div>
+  </header>
+
+  <!-- ════ 1. SEGMENTO Y SUPUESTOS ════ -->
+  <section class="panel">
+    <div class="label">1 · Segmento y supuestos</div>
+    <div class="cfg">
+
+      <div>
+        <label class="fld__lab">Tipo de empresa · define el aporte del empleador</label>
+        <div class="tabs" id="tipoTabs">
+          <button class="tab is-on" data-t="pyme" style="flex:1">PyME<small>aporta 2,5%</small></button>
+          <button class="tab" data-t="grande" style="flex:1">Grande<small>aporta 1%</small></button>
+        </div>
+      </div>
+
+      <div>
+        <label class="fld__lab" for="sueldo">Sueldo bruto promedio mensual</label>
+        <div class="fld__box"><span>$</span><input type="text" id="sueldo" inputmode="numeric" value="1.500.000"></div>
+        <p class="fld__hint">Promedio de la nómina captada.</p>
+      </div>
+
+      <div>
+        <label class="fld__lab" for="rend">Rendimiento real anual del fondo</label>
+        <div class="fld__box"><input type="text" id="rend" inputmode="decimal" value="0"><span>%</span></div>
+        <p class="fld__hint">En 0% son aportes puros. Neto de inflación.</p>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip__i strip__i--hl">
+        <div class="strip__k">Aporte del empleador</div>
+        <div class="strip__v" id="sAlic">2,50% <small>de la remuneración bruta</small></div>
+      </div>
+      <div class="strip__i">
+        <div class="strip__k">Por empleado · mensual</div>
+        <div class="strip__v" id="sMes">$37.500</div>
+      </div>
+      <div class="strip__i">
+        <div class="strip__k">Por empleado · anual (13 aportes)</div>
+        <div class="strip__v" id="sAno">$487.500</div>
+      </div>
+      <div class="strip__i">
+        <div class="strip__k">Aguinaldo</div>
+        <div class="strip__v">Incluido <small>12 sueldos + SAC</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 2. MATRIZ ════ -->
+  <section class="panel">
+    <div class="bar">
+      <div>
+        <div class="label" style="margin-bottom:14px">2 · Matriz de sensibilidad <span>por defecto muestra lo facturado en el período; clic en cualquier celda de ingreso para sumarla al comparador</span></div>
+        <div class="chips" id="chips">
+          <span style="font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--text-muted);margin-right:5px">Tramos de nómina</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:9.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Ingreso mostrado</div>
+        <div class="tabs" id="modoTabs">
+          <button class="tab tab--sm is-on" data-m="dev">Devengado acumulado</button>
+          <button class="tab tab--sm" data-m="run">Run-rate anual</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table id="matriz"></table>
+    </div>
+  </section>
+
+  <!-- ════ 3. COMPARADOR ════ -->
+  <section class="panel">
+    <div class="bar" style="align-items:center">
+      <div class="label" style="margin-bottom:0">3 · Escenarios para decidir</div>
+      <div class="acts">
+        <button class="btn" id="copyBtn">Copiar para Excel</button>
+        <button class="btn" id="clearBtn">Limpiar</button>
+      </div>
+    </div>
+    <div id="cmpBox"></div>
+  </section>
+
+  <footer class="foot">
+    <b>Metodología.</b> El aporte del empleador es el sueldo bruto promedio por la alícuota del segmento — 2,5% en PyME, 1% en Grandes — con 13 aportes anuales, ya que el aguinaldo también es remuneración. Los aportes se acreditan mes a mes y capitalizan al rendimiento que se cargue. El <b>run-rate anual</b> es el arancel sobre el AUM de cierre: el ingreso anualizado en ese momento. El <b>devengado acumulado</b> es lo efectivamente facturado en todo el período, aplicando el arancel mes a mes sobre el saldo vigente; siempre queda por debajo del run-rate multiplicado por los años, porque el fondo arranca en cero.
+    <p class="foot__d">
+      Documento de trabajo interno de Dracma Asset Management. Los importes están expresados en pesos nominales y son estimaciones sobre supuestos propios de nómina, segmento y rendimiento; no constituyen una proyección de resultados ni una oferta o recomendación de inversión. Sujeto a la reglamentación definitiva del régimen y a los aranceles que se autoricen.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const FEES  = [0.005,0.006,0.007,0.010];   // orden del boceto
+  const HL    = 0.006;
+  const YEARS = [1,3,5];
+  const APY   = 13;
+  const BASE_TIERS = [10000,20000,30000,40000,50000,60000];
+
+  let tipo   = 'pyme';
+  let modo   = 'dev';
+  let tiers  = [10000,20000,30000,40000,50000,60000];
+  let custom = 0;
+  let scen   = [];
+
+  const $  = id => document.getElementById(id);
+  const nf = new Intl.NumberFormat('es-AR');
+  const digits = s => { const d = String(s).replace(/\D/g,''); return d?parseInt(d,10):0; };
+  const decv   = s => { const v = parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isNaN(v)?0:v; };
+
+  function fmtM(v){
+    const m = v/1e6;
+    const d = Math.abs(m)>=1000 ? 0 : (Math.abs(m)>=10 ? 1 : 2);
+    return '$'+m.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+' M';
+  }
+  const pct = (v,d)=>(v*100).toLocaleString('es-AR',{minimumFractionDigits:d??2,maximumFractionDigits:d??2})+'%';
+
+  function params(){
+    const sueldo = digits($('sueldo').value);
+    const alic   = tipo==='pyme' ? 0.025 : 0.010;
+    const rend   = decv($('rend').value)/100;
+    return { sueldo, alic, rend, mesEmp: sueldo*alic*(APY/12) };
+  }
+
+  // AUM y devengado por empleado
+  function proj(p, yrs, fee){
+    const n = yrs*12, i = p.rend ? Math.pow(1+p.rend,1/12)-1 : 0;
+    let aum=0, dev=0;
+    for(let m=0;m<n;m++){ aum = aum*(1+i)+p.mesEmp; dev += aum*(fee/12); }
+    return {aum, dev};
+  }
+
+  // ── chips de tramos
+  function renderChips(){
+    const box = $('chips');
+    box.querySelectorAll('.chip,.chip-inp').forEach(n=>n.remove());
+    BASE_TIERS.forEach(t=>{
+      const b=document.createElement('button');
+      b.className='chip'+(tiers.includes(t)?' is-on':'');
+      b.textContent=nf.format(t);
+      b.onclick=()=>{
+        tiers = tiers.includes(t) ? tiers.filter(x=>x!==t) : tiers.concat(t).sort((a,b)=>a-b);
+        renderChips(); renderMatriz();
+      };
+      box.appendChild(b);
+    });
+    const inp=document.createElement('input');
+    inp.className='chip-inp'; inp.inputMode='numeric'; inp.placeholder='otro tramo';
+    inp.value = custom?nf.format(custom):'';
+    inp.oninput=e=>{
+      const prev=custom, d=digits(e.target.value);
+      custom=Math.min(d,5000000);
+      e.target.value = custom?nf.format(custom):'';
+      tiers = tiers.filter(x=>x!==prev);
+      if(custom) tiers=tiers.concat(custom).sort((a,b)=>a-b);
+      renderMatriz();
+    };
+    box.appendChild(inp);
+  }
+
+  // ── matriz principal
+  function renderMatriz(){
+    const p = params();
+    $('sAlic').innerHTML = pct(p.alic)+' <small>de la remuneración bruta</small>';
+    $('sMes').textContent = '$'+nf.format(Math.round(p.sueldo*p.alic));
+    $('sAno').textContent = '$'+nf.format(Math.round(p.sueldo*p.alic*APY));
+
+    const t = $('matriz');
+    if(!tiers.length){
+      t.innerHTML = '<tbody><tr><td style="color:var(--text-muted);font-weight:600;padding:22px 4px">Elegí al menos un tramo de nómina.</td></tr></tbody>';
+      return;
+    }
+
+    // cache: por año -> {aum por empleado, dev por empleado por arancel}
+    const cache = {};
+    YEARS.forEach(y=>{
+      cache[y] = { aum: proj(p,y,0).aum, dev:{} };
+      FEES.forEach(f=>{ cache[y].dev[f] = proj(p,y,f).dev; });
+    });
+
+    let h = '<thead><tr><th class="stick" rowspan="2" style="vertical-align:bottom">Cantidad de empleados</th>';
+    tiers.forEach(e=> h += '<th class="emp" colspan="3">'+nf.format(e)+'</th>');
+    h += '</tr><tr>';
+    tiers.forEach(()=> YEARS.forEach((y,i)=> h += '<th class="yr'+(i===0?' b':'')+'">'+y+' año'+(y>1?'s':'')+'</th>'));
+    h += '</tr></thead><tbody>';
+
+    // fila AUM
+    h += '<tr class="row-aum"><th class="stick"><b>AUM del fondo</b><small>capital acumulado</small></th>';
+    tiers.forEach(e=> YEARS.forEach((y,i)=>{
+      h += '<td'+(i===0?' class="b"':'')+'>'+fmtM(cache[y].aum*e)+'</td>';
+    }));
+    h += '</tr>';
+
+    // filas de ingresos
+    FEES.forEach(f=>{
+      const hl = f===HL ? ' hl' : '';
+      h += '<tr class="fee'+hl+'"><th class="stick">Ingresos <b>@ '+pct(f,1)+'</b><small>'+(modo==='run'?'run-rate anual':'devengado del período')+'</small></th>';
+      tiers.forEach(e=> YEARS.forEach((y,i)=>{
+        const val = modo==='run' ? cache[y].aum*e*f : cache[y].dev[f]*e;
+        h += '<td'+(i===0?' class="b"':'')+' data-e="'+e+'" data-y="'+y+'" data-f="'+f+'">'+fmtM(val)+'</td>';
+      }));
+      h += '</tr>';
+    });
+    h += '</tbody>';
+    t.innerHTML = h;
+
+    t.querySelectorAll('tr.fee td').forEach(td=>{
+      td.onclick = () => addScen(+td.dataset.e, +td.dataset.y, +td.dataset.f);
+    });
+  }
+
+  // ── comparador
+  function addScen(emp,yrs,fee){
+    const p = params();
+    const r = proj(p,yrs,fee);
+    const aum = r.aum*emp;
+    const tipoTxt = tipo==='pyme' ? 'PyME (2,5%)' : 'Grande (1%)';
+    scen.push({
+      emp, yrs, fee, tipoTxt, aum, run:aum*fee, mes:aum*fee/12, dev:r.dev*emp
+    });
+    renderCmp();
+  }
+
+  function renderCmp(){
+    const box = $('cmpBox');
+    if(!scen.length){
+      box.innerHTML = '<p class="empty">Todavía no hay escenarios. Hacé clic en las celdas de ingreso de la matriz para irlos apilando acá y compararlos lado a lado.</p>';
+      return;
+    }
+    let h = '<table class="cmp"><thead><tr>'+
+      '<th>Escenario</th><th>Empleados</th><th>Plazo</th><th>Arancel</th>'+
+      '<th>AUM</th><th>Ingreso anual</th><th>Ingreso mensual</th><th>Devengado del período</th><th></th>'+
+      '</tr></thead><tbody>';
+    scen.forEach((s,idx)=>{
+      h += '<tr>'+
+        '<td>'+s.tipoTxt+'</td>'+
+        '<td>'+nf.format(s.emp)+'</td>'+
+        '<td>'+s.yrs+' año'+(s.yrs>1?'s':'')+'</td>'+
+        '<td>'+pct(s.fee,1)+'</td>'+
+        '<td>'+fmtM(s.aum)+'</td>'+
+        '<td class="fee-c">'+fmtM(s.run)+'</td>'+
+        '<td>'+fmtM(s.mes)+'</td>'+
+        '<td>'+fmtM(s.dev)+'</td>'+
+        '<td><button class="del" data-i="'+idx+'" title="Quitar">×</button></td>'+
+      '</tr>';
+    });
+    h += '</tbody></table>';
+    box.innerHTML = h;
+    box.querySelectorAll('.del').forEach(b=>{
+      b.onclick = () => { scen.splice(+b.dataset.i,1); renderCmp(); };
+    });
+  }
+
+  $('copyBtn').onclick = () => {
+    if(!scen.length) return;
+    const rows = [['Segmento','Empleados','Plazo (años)','Arancel','AUM','Ingreso anual','Ingreso mensual','Devengado periodo'].join('\t')];
+    scen.forEach(s=> rows.push([
+      s.tipoTxt, s.emp, s.yrs, pct(s.fee,1),
+      Math.round(s.aum), Math.round(s.run), Math.round(s.mes), Math.round(s.dev)
+    ].join('\t')));
+    navigator.clipboard.writeText(rows.join('\n')).then(()=>{
+      const b=$('copyBtn'), o=b.textContent; b.textContent='Copiado ✓';
+      setTimeout(()=>b.textContent=o,1600);
+    }).catch(()=>{});
+  };
+  $('clearBtn').onclick = () => { scen=[]; renderCmp(); };
+
+  // ── eventos de configuración
+  $('tipoTabs').onclick = e => {
+    const b=e.target.closest('.tab'); if(!b) return;
+    tipo=b.dataset.t;
+    document.querySelectorAll('#tipoTabs .tab').forEach(t=>t.classList.toggle('is-on',t===b));
+    renderMatriz();
+  };
+  $('modoTabs').onclick = e => {
+    const b=e.target.closest('.tab'); if(!b) return;
+    modo=b.dataset.m;
+    document.querySelectorAll('#modoTabs .tab').forEach(t=>t.classList.toggle('is-on',t===b));
+    renderMatriz();
+  };
+  $('sueldo').oninput = e => {
+    const d=digits(e.target.value); e.target.value = d?nf.format(d):''; renderMatriz();
+  };
+  $('rend').oninput = renderMatriz;
+
+  renderChips(); renderMatriz(); renderCmp();
+})();
+</script>
+</body>
+</html>
