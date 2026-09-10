@@ -12,6 +12,7 @@
     --navy:#0D1B2A; --navy-mid:#132438; --navy-light:#1B2D45; --blue:#1E3A5F;
     --cyan:#00B4D8; --cyan-soft:#48CAE4; --white:#FFF;
     --text:#C8D6E5; --text-muted:#7B8FA3; --gold:#F0C040; --amber:#E8A33D;
+    --green:#4ECDA4;
   }
   body{
     font-family:'Montserrat',sans-serif;background:var(--navy);color:var(--text);
@@ -109,13 +110,13 @@
   th,td{white-space:nowrap;}
   thead th{
     font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);
-    padding:8px 10px;text-align:center;border-bottom:1px solid rgba(0,180,216,.2);
+    padding:8px 9px;text-align:center;border-bottom:1px solid rgba(0,180,216,.2);
   }
   thead th.emp{
     color:var(--white);font-size:12px;letter-spacing:.5px;padding-bottom:6px;
     border-left:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);
   }
-  thead th.yr{font-size:9px;color:var(--cyan);padding:6px 10px 10px;}
+  thead th.yr{font-size:9px;color:var(--cyan);padding:6px 9px 10px;}
   thead th.yr.b{border-left:1px solid rgba(255,255,255,.07);}
   .stick{
     position:sticky;left:0;z-index:3;background:var(--navy-mid);
@@ -123,7 +124,7 @@
     box-shadow:8px 0 14px -8px rgba(0,0,0,.6);
   }
   tbody td{
-    font-size:12.5px;font-weight:700;color:var(--text);text-align:right;padding:12px 10px;
+    font-size:12px;font-weight:700;color:var(--text);text-align:right;padding:12px 9px;
     border-bottom:1px solid rgba(255,255,255,.05);
   }
   tbody td.b{border-left:1px solid rgba(255,255,255,.07);}
@@ -133,7 +134,7 @@
   }
   tbody th.stick b{color:var(--white);font-weight:800;}
   tbody th.stick small{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:2px;}
-  tr.row-aum td{color:var(--cyan-soft);font-weight:900;font-size:13.5px;background:rgba(0,180,216,.05);}
+  tr.row-aum td{color:var(--cyan-soft);font-weight:900;font-size:13px;background:rgba(0,180,216,.05);}
   tr.row-aum th.stick{background:linear-gradient(90deg,var(--navy-mid),rgba(0,180,216,.06));}
   tr.fee td{cursor:pointer;transition:background .15s;}
   tr.fee td:hover{background:rgba(0,180,216,.12);color:var(--white);}
@@ -143,23 +144,43 @@
   tr.fee.hl th.stick b{color:var(--gold);}
 
   /* COMPARADOR */
-  .cmp{width:100%;border-collapse:collapse;}
-  .cmp thead th{text-align:right;border-bottom:1px solid rgba(0,180,216,.2);padding:0 10px 10px;}
+  .cmpwrap{overflow-x:auto;padding-bottom:6px;}
+  .cmp{width:100%;border-collapse:collapse;min-width:860px;}
+  .cmp thead th{text-align:right;border-bottom:1px solid rgba(0,180,216,.2);padding:0 9px 10px;}
   .cmp thead th:first-child{text-align:left;}
-  .cmp tbody td{font-size:12.5px;font-weight:700;text-align:right;padding:12px 10px;
-    border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);}
+  .cmp thead th.sep{border-left:1px solid rgba(255,255,255,.08);}
+  .cmp thead th.grp{text-align:center;color:var(--white);font-size:11px;letter-spacing:.5px;
+    padding:0 9px 7px;border-bottom:1px solid rgba(255,255,255,.07);}
+  .cmp thead th.grp em{display:block;font-style:normal;font-size:9px;font-weight:600;
+    letter-spacing:.3px;text-transform:none;color:var(--text-muted);margin-top:3px;}
+  .cmp thead th.sub{font-size:9px;padding:7px 9px 10px;}
+  .cmp tbody td{font-size:12px;font-weight:700;text-align:right;padding:11px 9px;
+    border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);vertical-align:middle;}
   .cmp tbody td:first-child{text-align:left;color:var(--white);font-weight:800;}
+  .cmp tbody td.sep{border-left:1px solid rgba(255,255,255,.08);}
+  .cmp tbody td small{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:3px;}
   .cmp .fee-c{color:var(--gold);font-weight:900;}
+  .cmp .retro-c{color:var(--amber);font-weight:900;}
+  .cmp .net-c{color:var(--green);font-weight:900;}
+  .retro-box{display:inline-flex;align-items:center;gap:3px;background:rgba(13,27,42,.6);
+    border:1px solid rgba(232,163,61,.35);border-radius:7px;padding:0 8px;transition:border-color .2s;}
+  .retro-box:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.12);}
+  .retro-box span{font-size:11px;font-weight:800;color:var(--amber);}
+  .retro-inp{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--white);
+    background:transparent;border:none;outline:none;width:46px;padding:8px 0;text-align:right;
+    font-variant-numeric:tabular-nums;}
   .del{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px;font-family:inherit;padding:0 4px;}
   .del:hover{color:var(--amber);}
   .empty{font-size:12.5px;color:var(--text-muted);line-height:1.6;}
-  .acts{display:flex;gap:9px;}
+  .acts{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;}
   .btn{
     font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;
     color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
     border-radius:7px;padding:9px 16px;cursor:pointer;transition:all .2s;
   }
   .btn:hover{border-color:var(--cyan);color:var(--cyan);}
+  .defretro{display:flex;flex-direction:column;gap:7px;}
+  .defretro__k{font-size:9.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--text-muted);}
 
   /* FOOT */
   .foot{margin-top:24px;font-size:11px;color:var(--text-muted);line-height:1.75;}
@@ -256,9 +277,13 @@
 
   <!-- ════ 3. COMPARADOR ════ -->
   <section class="panel">
-    <div class="bar" style="align-items:center">
-      <div class="label" style="margin-bottom:0">3 · Escenarios para decidir</div>
+    <div class="bar" style="align-items:flex-end">
+      <div class="label" style="margin-bottom:0">3 · Escenarios para decidir <span>cargá a mano la retrocesión de cada escenario y el tablero calcula cuánta plata se va y cuánta queda</span></div>
       <div class="acts">
+        <div class="defretro">
+          <div class="defretro__k">Retrocesión por defecto</div>
+          <div class="retro-box"><input class="retro-inp" type="text" id="retroDef" inputmode="decimal" value="60"><span>%</span></div>
+        </div>
         <button class="btn" id="copyBtn">Copiar para Excel</button>
         <button class="btn" id="clearBtn">Limpiar</button>
       </div>
@@ -268,6 +293,7 @@
 
   <footer class="foot">
     <b>Metodología.</b> El aporte del empleador es el sueldo bruto promedio por la alícuota del segmento — 2,5% en PyME, 1% en Grandes — con 13 aportes anuales, ya que el aguinaldo también es remuneración. Los aportes se acreditan mes a mes y capitalizan al rendimiento que se cargue. El <b>run-rate anual</b> es el arancel sobre el AUM de cierre: el ingreso anualizado en ese momento. El <b>devengado acumulado</b> es lo efectivamente facturado en todo el período, aplicando el arancel mes a mes sobre el saldo vigente; siempre queda por debajo del run-rate multiplicado por los años, porque el fondo arranca en cero.
+    <br><br><b>Retrocesión.</b> El porcentaje que se carga en cada escenario se aplica sobre el ingreso por arancel, no sobre el AUM: una retrocesión del 60% significa que 60 de cada 100 pesos facturados se le pagan al canal y quedan 40 para la casa. Se muestra sobre las dos bases — run-rate anual y devengado del período — para que el número que se negocia sea el mismo que se factura.
     <p class="foot__d">
       Documento de trabajo interno de Dracma Asset Management. Los importes están expresados en pesos nominales y son estimaciones sobre supuestos propios de nómina, segmento y rendimiento; no constituyen una proyección de resultados ni una oferta o recomendación de inversión. Sujeto a la reglamentación definitiva del régimen y a los aranceles que se autoricen.
     </p>
@@ -279,7 +305,7 @@
 (function(){
   const FEES  = [0.005,0.006,0.007,0.010];   // orden del boceto
   const HL    = 0.006;
-  const YEARS = [1,3,5];
+  const YEARS = [1,2,3,4,5];
   const APY   = 13;
   const BASE_TIERS = [10000,20000,30000,40000,50000,60000];
 
@@ -300,6 +326,7 @@
     return '$'+m.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+' M';
   }
   const pct = (v,d)=>(v*100).toLocaleString('es-AR',{minimumFractionDigits:d??2,maximumFractionDigits:d??2})+'%';
+  const pct1 = v => v.toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:1})+'%';
 
   function params(){
     const sueldo = digits($('sueldo').value);
@@ -365,7 +392,7 @@
     });
 
     let h = '<thead><tr><th class="stick" rowspan="2" style="vertical-align:bottom">Cantidad de empleados</th>';
-    tiers.forEach(e=> h += '<th class="emp" colspan="3">'+nf.format(e)+'</th>');
+    tiers.forEach(e=> h += '<th class="emp" colspan="'+YEARS.length+'">'+nf.format(e)+'</th>');
     h += '</tr><tr>';
     tiers.forEach(()=> YEARS.forEach((y,i)=> h += '<th class="yr'+(i===0?' b':'')+'">'+y+' año'+(y>1?'s':'')+'</th>'));
     h += '</tr></thead><tbody>';
@@ -401,8 +428,9 @@
     const r = proj(p,yrs,fee);
     const aum = r.aum*emp;
     const tipoTxt = tipo==='pyme' ? 'PyME (2,5%)' : 'Grande (1%)';
+    const retro = Math.min(Math.max(decv($('retroDef').value),0),100);
     scen.push({
-      emp, yrs, fee, tipoTxt, aum, run:aum*fee, mes:aum*fee/12, dev:r.dev*emp
+      emp, yrs, fee, tipoTxt, aum, run:aum*fee, mes:aum*fee/12, dev:r.dev*emp, retro
     });
     renderCmp();
   }
@@ -410,12 +438,19 @@
   function renderCmp(){
     const box = $('cmpBox');
     if(!scen.length){
-      box.innerHTML = '<p class="empty">Todavía no hay escenarios. Hacé clic en las celdas de ingreso de la matriz para irlos apilando acá y compararlos lado a lado.</p>';
+      box.innerHTML = '<p class="empty">Todavía no hay escenarios. Hacé clic en las celdas de ingreso de la matriz para irlos apilando acá, y cargá en cada fila el porcentaje de retrocesión que se negocia.</p>';
       return;
     }
-    let h = '<table class="cmp"><thead><tr>'+
-      '<th>Escenario</th><th>Empleados</th><th>Plazo</th><th>Arancel</th>'+
-      '<th>AUM</th><th>Ingreso anual</th><th>Ingreso mensual</th><th>Devengado del período</th><th></th>'+
+    let h = '<div class="cmpwrap"><table class="cmp"><thead>'+
+      '<tr>'+
+        '<th rowspan="2">Escenario</th><th rowspan="2">Empleados</th><th rowspan="2">Plazo</th>'+
+        '<th rowspan="2">Arancel</th><th rowspan="2">AUM</th>'+
+        '<th rowspan="2" class="sep">Retrocesión</th>'+
+        '<th colspan="3" class="grp sep">Devengado del período<em>lo que se factura de verdad en el plazo</em></th>'+
+        '<th rowspan="2"></th>'+
+      '</tr>'+
+      '<tr>'+
+        '<th class="sub sep">Ingreso</th><th class="sub">Se retrocede</th><th class="sub">Queda</th>'+
       '</tr></thead><tbody>';
     scen.forEach((s,idx)=>{
       h += '<tr>'+
@@ -424,26 +459,54 @@
         '<td>'+s.yrs+' año'+(s.yrs>1?'s':'')+'</td>'+
         '<td>'+pct(s.fee,1)+'</td>'+
         '<td>'+fmtM(s.aum)+'</td>'+
-        '<td class="fee-c">'+fmtM(s.run)+'</td>'+
-        '<td>'+fmtM(s.mes)+'</td>'+
-        '<td>'+fmtM(s.dev)+'</td>'+
+        '<td class="sep"><span class="retro-box"><input class="retro-inp" type="text" inputmode="decimal" data-i="'+idx+'" value="'+String(s.retro).replace('.',',')+'"><span>%</span></span></td>'+
+        '<td class="sep fee-c">'+fmtM(s.dev)+'</td>'+
+        '<td class="retro-c" id="rd'+idx+'"></td>'+
+        '<td class="net-c" id="nd'+idx+'"></td>'+
         '<td><button class="del" data-i="'+idx+'" title="Quitar">×</button></td>'+
       '</tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody></table></div>';
     box.innerHTML = h;
+
+    scen.forEach((s,i)=>paintRow(i));
+
     box.querySelectorAll('.del').forEach(b=>{
       b.onclick = () => { scen.splice(+b.dataset.i,1); renderCmp(); };
     });
+    box.querySelectorAll('.retro-inp').forEach(inp=>{
+      inp.oninput = e=>{
+        const i = +e.target.dataset.i;
+        let v = decv(e.target.value);
+        if(v>100){ v=100; e.target.value='100'; }
+        if(v<0){ v=0; e.target.value='0'; }
+        scen[i].retro = v;
+        paintRow(i);
+      };
+      inp.onfocus = e=>e.target.select();
+    });
+  }
+
+  function paintRow(i){
+    const s = scen[i], k = s.retro/100;
+    $('rd'+i).textContent = fmtM(s.dev*k);
+    $('nd'+i).textContent = fmtM(s.dev*(1-k));
   }
 
   $('copyBtn').onclick = () => {
     if(!scen.length) return;
-    const rows = [['Segmento','Empleados','Plazo (años)','Arancel','AUM','Ingreso anual','Ingreso mensual','Devengado periodo'].join('\t')];
-    scen.forEach(s=> rows.push([
-      s.tipoTxt, s.emp, s.yrs, pct(s.fee,1),
-      Math.round(s.aum), Math.round(s.run), Math.round(s.mes), Math.round(s.dev)
-    ].join('\t')));
+    const rows = [[
+      'Segmento','Empleados','Plazo (años)','Arancel','AUM',
+      'Devengado periodo','Retrocesion %','Retro periodo','Neto periodo'
+    ].join('\t')];
+    scen.forEach(s=>{
+      const k = s.retro/100;
+      rows.push([
+        s.tipoTxt, s.emp, s.yrs, pct(s.fee,1), Math.round(s.aum),
+        Math.round(s.dev), pct1(s.retro),
+        Math.round(s.dev*k), Math.round(s.dev*(1-k))
+      ].join('\t'));
+    });
     navigator.clipboard.writeText(rows.join('\n')).then(()=>{
       const b=$('copyBtn'), o=b.textContent; b.textContent='Copiado ✓';
       setTimeout(()=>b.textContent=o,1600);
@@ -468,6 +531,10 @@
     const d=digits(e.target.value); e.target.value = d?nf.format(d):''; renderMatriz();
   };
   $('rend').oninput = renderMatriz;
+  $('retroDef').oninput = e => {
+    let v = decv(e.target.value);
+    if(v>100) e.target.value='100';
+  };
 
   renderChips(); renderMatriz(); renderCmp();
 })();
