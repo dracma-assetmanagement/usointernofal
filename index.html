@@ -303,7 +303,7 @@
 
 <script>
 (function(){
-  const FEES  = [0.005,0.006,0.007,0.010];   // orden del boceto
+  const FEES  = [0.0025,0.005,0.006,0.007,0.010];   // orden del boceto
   const HL    = 0.006;
   const YEARS = [1,2,3,4,5];
   const APY   = 13;
@@ -326,6 +326,8 @@
     return '$'+m.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+' M';
   }
   const pct = (v,d)=>(v*100).toLocaleString('es-AR',{minimumFractionDigits:d??2,maximumFractionDigits:d??2})+'%';
+  // aranceles: 1 decimal como mínimo, 2 cuando hacen falta (0,25%)
+  const feePct = f => (f*100).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:2})+'%';
   const pct1 = v => v.toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:1})+'%';
 
   function params(){
@@ -407,7 +409,7 @@
     // filas de ingresos
     FEES.forEach(f=>{
       const hl = f===HL ? ' hl' : '';
-      h += '<tr class="fee'+hl+'"><th class="stick">Ingresos <b>@ '+pct(f,1)+'</b><small>'+(modo==='run'?'run-rate anual':'devengado del período')+'</small></th>';
+      h += '<tr class="fee'+hl+'"><th class="stick">Ingresos <b>@ '+feePct(f)+'</b><small>'+(modo==='run'?'run-rate anual':'devengado del período')+'</small></th>';
       tiers.forEach(e=> YEARS.forEach((y,i)=>{
         const val = modo==='run' ? cache[y].aum*e*f : cache[y].dev[f]*e;
         h += '<td'+(i===0?' class="b"':'')+' data-e="'+e+'" data-y="'+y+'" data-f="'+f+'">'+fmtM(val)+'</td>';
@@ -457,7 +459,7 @@
         '<td>'+s.tipoTxt+'</td>'+
         '<td>'+nf.format(s.emp)+'</td>'+
         '<td>'+s.yrs+' año'+(s.yrs>1?'s':'')+'</td>'+
-        '<td>'+pct(s.fee,1)+'</td>'+
+        '<td>'+feePct(s.fee)+'</td>'+
         '<td>'+fmtM(s.aum)+'</td>'+
         '<td class="sep"><span class="retro-box"><input class="retro-inp" type="text" inputmode="decimal" data-i="'+idx+'" value="'+String(s.retro).replace('.',',')+'"><span>%</span></span></td>'+
         '<td class="sep fee-c">'+fmtM(s.dev)+'</td>'+
@@ -502,7 +504,7 @@
     scen.forEach(s=>{
       const k = s.retro/100;
       rows.push([
-        s.tipoTxt, s.emp, s.yrs, pct(s.fee,1), Math.round(s.aum),
+        s.tipoTxt, s.emp, s.yrs, feePct(s.fee), Math.round(s.aum),
         Math.round(s.dev), pct1(s.retro),
         Math.round(s.dev*k), Math.round(s.dev*(1-k))
       ].join('\t'));
